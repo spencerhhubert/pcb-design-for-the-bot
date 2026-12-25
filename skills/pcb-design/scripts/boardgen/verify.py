@@ -167,8 +167,11 @@ def checkSize(board, limit):
 
 def checkHoles(board, pads, spec):
     keep, reference = spec.get('hole_keepout', 3.5), spec.get('reference_net', 'GND')
-    holes = [p for p in pads if re.fullmatch(r'H\d+', p['ref'])]
-    for hole in holes:
+    holes = {}                          # a plated hole's ring may have vias in it, pads too: its widest pad is the hole
+    for pad in pads:
+        if re.fullmatch(r'H\d+', pad['ref']) and pad['w'] > holes.get(pad['ref'], {'w': 0})['w']:
+            holes[pad['ref']] = pad
+    for hole in holes.values():
         at = (hole['x'], hole['y'])
         near = [(segmentDistance(at, t['a'], t['b']) - t['width'] / 2, f'track {t["net"]} on {t["layer"]}')
                 for t in board['tracks'] if t['net'] != reference]

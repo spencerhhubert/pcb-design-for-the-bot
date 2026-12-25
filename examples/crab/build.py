@@ -11,7 +11,7 @@ from shapely.ops import unary_union
 
 from boardgen.board import Board, circlePoints
 from boardgen.circuit import Circuit
-from boardgen.footprints import derived, plainHole, writeLibrary
+from boardgen.footprints import derived, writeLibrary
 from boardgen.project import writeProject
 from boardgen.router import Router
 from boardgen.schematic import Schematic
@@ -111,7 +111,8 @@ def circuit():
           dict(enumerate([net for net, _ in [*reversed(UPPER), *LOWER]], 1)), 'Crab:Header_1x16', dnp=True,
           fitted='by hand, if wanted')
     for index in range(len(HOLES)):
-        c.add(f'H{index + 1}', 'Mechanical:MountingHole', 'M2.5', {}, 'Crab:Hole_2.7mm_M2.5', bom=False, pos=False)
+        c.add(f'H{index + 1}', 'Mechanical:MountingHole_Pad', 'M2.5', {1: 'GND'}, 'Crab:Hole_M2.5_Pad',
+              bom=False, pos=False)
     return c
 
 
@@ -231,7 +232,7 @@ def board(c, schematic):
     b.ruleArea(grown(outline(), FIRST + PITCH * 8, 1.0)[0], ['F.Cu'], ('copperpour',), 'crab')
     r = Router(b, {'signal': (0.2, 0.2), 'bus': (WIRE, 0.2), 'supply': (0.4, 0.2)}, via=(0.55, 0.3))
     for at in HOLES:
-        b.ruleArea(circlePoints(at, HEAD), ['F.Cu', 'In1.Cu', 'In2.Cu', 'B.Cu'], ('tracks', 'vias', 'copperpour'),
+        b.ruleArea(circlePoints(at, HEAD), ['F.Cu', 'In1.Cu', 'In2.Cu', 'B.Cu'], ('tracks', 'vias'),
                    'screw head')
         r.keepOut(circlePoints(at, HEAD))
 
@@ -293,7 +294,7 @@ def withoutSilk(node):
 
 def main():
     writeLibrary(ROOT, 'Crab', [
-        plainHole('Hole_2.7mm_M2.5', 2.7, HEAD, 'M2.5 clearance hole, no copper'),
+        derived('MountingHole.pretty/MountingHole_2.7mm_M2.5_Pad_Via.kicad_mod', 'Hole_M2.5_Pad', edit=withoutSilk),
         derived('LED_SMD.pretty/LED_0603_1608Metric.kicad_mod', 'LED_0603', edit=withoutSilk),
         derived('Connector_PinHeader_2.54mm.pretty/PinHeader_1x16_P2.54mm_Vertical.kicad_mod', 'Header_1x16',
                 edit=withoutSilk)])
