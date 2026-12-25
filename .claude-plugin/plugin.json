@@ -1,0 +1,7 @@
+{
+  "name": "pcb-design",
+  "description": "Design circuit boards in KiCad: schematic, layout, routing, review, fabrication files and bring-up",
+  "version": "1.0.0",
+  "author": { "name": "Spencer Hubert" },
+  "license": "MIT"
+}

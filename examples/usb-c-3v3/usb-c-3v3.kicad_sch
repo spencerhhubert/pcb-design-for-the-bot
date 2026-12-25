@@ -1,0 +1,7 @@
+(kicad_sch (version 20260306) (generator "boardgen") (generator_version "10.0")
+(uuid "52c76dff-0916-5673-90dc-d7ef9c61ed74") (paper "A4")
+(title_block (title "USB-C to 3.3 V breakout") (date "2026-12-25") (rev "1.0.0") (company "") (comment 1 "Generated from the board's circuit script: change that, then regenerate"))
+(lib_symbols)
+(sheet (at 30.48 30.48) (size 60.96 10.16) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (stroke (width 0.1524) (type solid)) (fill (color 0 0 0 0.0000)) (uuid "6e691b73-60c0-5390-9517-0352007ab5f9") (property "Sheetname" "Power" (at 30.48 29.78 0) (effects (font (size 1.27 1.27)) (justify left bottom))) (property "Sheetfile" "usb-c-3v3-power.kicad_sch" (at 30.48 41.38 0) (effects (font (size 1.27 1.27)) (justify left top))) (instances (project "usb-c-3v3" (path "/52c76dff-0916-5673-90dc-d7ef9c61ed74" (page "2")))))
+(sheet_instances (path "/" (page "1")))
+(embedded_fonts no))

@@ -1,0 +1,2 @@
+(fp_lib_table (version 7)
+  (lib (name "Crab") (type "KiCad") (uri "${KIPRJMOD}/Crab.pretty") (options "") (descr "Project footprints")))

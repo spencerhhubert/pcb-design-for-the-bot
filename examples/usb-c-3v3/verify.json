@@ -1,0 +1,10 @@
+{
+ "hole_keepout": 2.8,
+ "allowed_warnings": {"silk_edge_clearance": 2},
+ "near": [
+  {"ref": "D1", "to": "J1", "mm": 12, "why": "ESD at the plug"},
+  {"ref": "C1", "to": "U1", "mm": 5, "why": "input capacitor"},
+  {"ref": "C2", "to": "U1", "mm": 5, "why": "output capacitor"}
+ ],
+ "vias": [{"ref": "U1", "net": "GND", "within": 4, "min": 1, "why": "heat"}]
+}

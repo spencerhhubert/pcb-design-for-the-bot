@@ -1,0 +1,22 @@
+# Test systems: sources
+
+Behind [test systems](../../skills/pcb-design/testing/test-system.md), which cites these IDs. Read October 2026.
+Limits and settings in a source belong to the device or instrument it names.
+
+- **Q01** NIST/SEMATECH, [Gauge study design](https://www.itl.nist.gov/div898/handbook/mpc/section4/mpc42.htm) and [its uncertainties](https://www.itl.nist.gov/div898/handbook/mpc/section4/mpc46.htm). Study the gauge under working conditions and over time.
+- **Q02** NIST/SEMATECH, [Controlling bias and variability](https://www.itl.nist.gov/div898/handbook/mpc/section2/mpc22.htm). A drifting check part may itself be what changed.
+- **Q03** ILAC, [Decision rules and conformity](https://ilac.org/?ddownload=122722), G8:2019, §§3–7. State how uncertainty enters pass and fail.
+- **Q04** Keysight, [Debugging SCPI programs](https://www.keysight.com/zz/en/assets/9022-00275/miscellaneous/5306OSKR-MXD-5601-010556.html), [common commands](https://helpfiles.keysight.com/csg/N1930xB/Programming/SCPI/IEEE_488.2_Common_Commands.htm) and [E5080A SYST:CHAN:SING](https://helpfiles.keysight.com/csg/e5080a/programming/gp-ib_command_finder/system.htm). "Complete" depends on state, and clearing can erase the error.
+- **Q05** r/ElectricalEngineering, [CAN bus signal question](https://www.reddit.com/r/ElectricalEngineering/comments/186kozr/can_bus_signal_question_does_this_look_fine/), 2023. After one timeout, the tester kept timing out. Cause not found.
+- **Q06** r/ElectricalEngineering, [Automating Ethernet compliance tests](https://www.reddit.com/r/ElectricalEngineering/comments/vw2971/how_to_automate_ethernet_compliance_tests_on/), 2022. Passed when wired directly, failed through the switch matrix. Not diagnosed.
+- **Q07** ChromiumOS, [Factory test lists](https://chromium.googlesource.com/chromiumos/platform/factory/+/da592348a908cc3955fa899c1d1d3aacac0f5fb9/py/test/test_lists/JSON_TEST_LIST.md), 2026. Reboot, retry and teardown rules have to be written down.
+- **Q08** NI, [TestStand code modules](https://www.ni.com/en/support/documentation/supplemental/09/teststand-code-module-development-best-practices.html), 2025. Long steps delay a stop, and unloading loses state.
+- **Q09** 6TL, [Fixture self-test controller](https://6tlengineering.com/product/8160/). Check the measuring path before the board. A vendor's product page.
+- **Q10** WATS community, [Pretest termination and first-pass yield](https://support.wats.com/hc/en-us/community/posts/360009853299-Pretest-Termination-causing-FPY-Skew), 2020. Which runs count changes the yield.
+- **Q11** International Test Solutions, [Yield and contact cleaning](https://imapsource.org/api/v1/articles/116355-process-improvements-for-first-pass-yield-gains-during-tri-temperature-automotive-package-test.pdf), 2021, pp. 11–22. Vendor studies of semiconductor sockets, not board probes.
+- **Q12** Keysight, [E4982A FETCh](https://helpfiles.keysight.com/csg/e4982a/programming/command_reference/fetch/_fetc.htm). An overload returns a valid-looking number, and old data can repeat.
+- **Q13** Google, OpenHTF [measurements](https://github.com/google/openhtf/blob/4555d73fd3819c432849f39f39559760c76f94db/openhtf/core/measurements.py), [test state](https://github.com/google/openhtf/blob/4555d73fd3819c432849f39f39559760c76f94db/openhtf/core/test_state.py) and [test descriptor](https://github.com/google/openhtf/blob/4555d73fd3819c432849f39f39559760c76f94db/openhtf/core/test_descriptor.py). A run can pass with a missing measurement, depending on settings. Read from source.
+- **Q14** Michael J. Smith, [Avoiding false pass or false fail](https://www.electronicdesign.com/technologies/test-measurement/article/21202817/avoiding-false-pass-or-false-fail), 2012. Plant the fault you claim to detect.
+- **Q15** Pickering, [Automating fault insertion](https://blog.pickeringtest.com/how-to-automate-fault-insertion-tests-in-ecus-to-improve-software-quality), Kim Otte. Include resistive faults, not only opens and shorts.
+- **Q16** Minitab, [Crossed gage R&R example](https://support.minitab.com/en-us/minitab/help-and-how-to/quality-and-process-improvement/measurement-system-analysis/how-to/gage-study/crossed-gage-r-r-study/before-you-start/example/). Percent of tolerance and percent of variation are different numbers.
+- **Q17** Minitab, [Is 10 parts enough?](https://blog.minitab.com/en/blog/fun-with-statistics/gauging-gage-part-1-is-10-parts-enough), 2017. A small gauge study gives an uncertain answer. Simulated.

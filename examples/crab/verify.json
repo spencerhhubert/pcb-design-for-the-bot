@@ -1,0 +1,10 @@
+{
+ "hole_keepout": 2.8,
+ "allowed_warnings": {"silk_edge_clearance": 2},
+ "near": [
+  {"ref": "U3", "to": "J1", "mm": 12, "why": "ESD at the plug"},
+  {"ref": "C1", "to": "U2", "mm": 5, "why": "input capacitor"},
+  {"ref": "C2", "to": "U2", "mm": 5, "why": "output capacitor"}
+ ],
+ "skew": [{"nets": ["USB_DP", "USB_DM"], "mm": 5}]
+}

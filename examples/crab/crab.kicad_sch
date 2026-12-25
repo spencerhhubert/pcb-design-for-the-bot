@@ -1,0 +1,8 @@
+(kicad_sch (version 20260306) (generator "boardgen") (generator_version "10.0")
+(uuid "978dbeb3-b71e-5131-85c3-4b504cb7b6e6") (paper "A4")
+(title_block (title "Crab board") (date "2026-12-25") (rev "1.0.0") (company "") (comment 1 "Generated from the board's circuit script: change that, then regenerate"))
+(lib_symbols)
+(sheet (at 30.48 30.48) (size 60.96 10.16) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (stroke (width 0.1524) (type solid)) (fill (color 0 0 0 0.0000)) (uuid "a36c7452-d5cf-50f7-8985-577b9d892487") (property "Sheetname" "Power and USB" (at 30.48 29.78 0) (effects (font (size 1.27 1.27)) (justify left bottom))) (property "Sheetfile" "crab-power-and-usb.kicad_sch" (at 30.48 41.38 0) (effects (font (size 1.27 1.27)) (justify left top))) (instances (project "crab" (path "/978dbeb3-b71e-5131-85c3-4b504cb7b6e6" (page "2")))))
+(sheet (at 30.48 48.26) (size 60.96 10.16) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (stroke (width 0.1524) (type solid)) (fill (color 0 0 0 0.0000)) (uuid "16ea2082-afa5-54a1-bdc4-f1be48557cd3") (property "Sheetname" "Microcontroller" (at 30.48 47.56 0) (effects (font (size 1.27 1.27)) (justify left bottom))) (property "Sheetfile" "crab-microcontroller.kicad_sch" (at 30.48 59.16 0) (effects (font (size 1.27 1.27)) (justify left top))) (instances (project "crab" (path "/978dbeb3-b71e-5131-85c3-4b504cb7b6e6" (page "3")))))
+(sheet_instances (path "/" (page "1")))
+(embedded_fonts no))

@@ -1,0 +1,2 @@
+(sym_lib_table (version 7)
+  (lib (name "Crab") (type "KiCad") (uri "${KIPRJMOD}/Crab.kicad_sym") (options "") (descr "Project symbols")))

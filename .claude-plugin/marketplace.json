@@ -1,0 +1,11 @@
+{
+  "name": "pcb-design-for-agents",
+  "owner": { "name": "Spencer Hubert" },
+  "plugins": [
+    {
+      "name": "pcb-design",
+      "source": "./",
+      "description": "Design circuit boards in KiCad: schematic, layout, routing, review, fabrication files and bring-up"
+    }
+  ]
+}
