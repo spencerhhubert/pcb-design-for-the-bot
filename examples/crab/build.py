@@ -274,7 +274,8 @@ def board(c, schematic):
     taken = grown(outline(), FIRST + PITCH * 8, 1.0)[0]
     xs, ys = [p[0] for p in taken], [p[1] for p in taken]
     print(f'crab: {len(rings)} rings; ground vias:', r.stitch('GND', 4.0, skip=[(min(xs), min(ys), max(xs), max(ys)),
-                                                                               (22, 46.5, 80, 51)]))
+                                                                               (22, 46.5, 80, 51),
+                                                                               (97, 7, WIDTH, 48)]))
 
     for index, (net, _) in enumerate([*reversed(UPPER), *LOWER]):
         b.text(re.sub('^P', '', net), 98.4, PIN_TOP + 2.54 * index, 'F.SilkS', 1.0, 0.15)
@@ -282,7 +283,7 @@ def board(c, schematic):
         b.text(name, b.places[ref][1], 3.6, 'F.SilkS', 1.0, 0.15)
     for index, name in enumerate(('DIO', 'CLK', 'GND', '3V3', '5V')):
         b.text(name, 24.0 + 3.6 * index, 48.6, 'F.SilkS', 1.0, 0.15)
-    b.text('pcb-design-for-agents', 64.0, 48.8, 'F.SilkS', 1.6, 0.2)
+    b.text('pcb-design-for-the-bot', 64.0, 48.8, 'F.SilkS', 1.6, 0.2)
     b.text('V' + VERSION, WIDTH / 2, MIDDLE, 'B.SilkS', 1.5, 0.22)
     b.write()
 

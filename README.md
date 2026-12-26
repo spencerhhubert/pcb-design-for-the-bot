@@ -1,13 +1,13 @@
-# PCB design for agents
+# PCB design for the bot
 
 A skill that teaches a coding agent (Claude Code, Codex or any other) to design circuit boards in KiCad: schematic,
 layout, routing, review, the files a fab needs, and bringing the board up.
 
-![Render of a black circuit board: a USB-C port, a microcontroller, and a crab drawn in gold traces](docs/cover.jpg)
+![A circuit board's layout: a USB-C port, a microcontroller, and a crab drawn in traces](docs/cover.png)
 
-*An STM32 board designed and rendered with this skill. One [Python script](examples/crab/build.py) writes the schematic,
-places and routes the board, and makes its JLCPCB order files. The crab is live copper and its eyes are LEDs. This is a
-render: the board passes KiCad's checks, but neither it nor any other board made with these scripts has been built yet.*
+*An STM32 board designed with this skill. One [Python script](examples/crab/build.py) writes the schematic,
+places and routes the board, and makes its JLCPCB order files. The crab is live copper and its eyes are LEDs. It
+passes KiCad's checks, but neither it nor any other board made with these scripts has been built yet.*
 
 ## What is in it
 
@@ -25,15 +25,15 @@ render: the board passes KiCad's checks, but neither it nor any other board made
 Claude Code:
 
 ```
-/plugin marketplace add spencerhhubert/pcb-design-for-agents
-/plugin install pcb-design@pcb-design-for-agents
+/plugin marketplace add spencerhhubert/pcb-design-for-the-bot
+/plugin install pcb-design@pcb-design-for-the-bot
 ```
 
 Codex, or Claude Code without the plugin: clone this repository and link the skill into the agent's skills folder.
 
 ```bash
-git clone https://github.com/spencerhhubert/pcb-design-for-agents
-ln -s "$PWD/pcb-design-for-agents/skills/pcb-design" ~/.codex/skills/pcb-design    # or ~/.claude/skills/pcb-design
+git clone https://github.com/spencerhhubert/pcb-design-for-the-bot
+ln -s "$PWD/pcb-design-for-the-bot/skills/pcb-design" ~/.codex/skills/pcb-design    # or ~/.claude/skills/pcb-design
 ```
 
 Any other agent: tell it to read `skills/pcb-design/SKILL.md` before it starts.
