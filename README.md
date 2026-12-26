@@ -1,7 +1,7 @@
 # PCB design for the bot
 
-A skill that teaches a coding agent (Claude Code, Codex or any other) to design circuit boards in KiCad: schematic,
-layout, routing, review, the files a fab needs, and bringing the board up.
+A skill that teaches a coding agent (Claude Code, Codex, Gemini in Antigravity, or any other) to design circuit boards
+in KiCad: schematic, layout, routing, review, the files a fab needs, and bringing the board up.
 
 ![A circuit board's layout: a USB-C port, a microcontroller, and a crab drawn in traces](docs/cover.png)
 
@@ -27,6 +27,18 @@ Claude Code:
 ```
 /plugin marketplace add spencerhhubert/pcb-design-for-the-bot
 /plugin install pcb-design@pcb-design-for-the-bot
+```
+
+Google Antigravity (Gemini):
+
+```bash
+agy plugin install https://github.com/spencerhhubert/pcb-design-for-the-bot
+```
+
+Gemini CLI:
+
+```bash
+gemini skills install https://github.com/spencerhhubert/pcb-design-for-the-bot --path skills/pcb-design
 ```
 
 Codex, or Claude Code without the plugin: clone this repository and link the skill into the agent's skills folder.
