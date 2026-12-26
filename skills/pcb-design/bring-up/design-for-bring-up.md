@@ -10,6 +10,27 @@ Budget for diagnosis and a possible revision. Make early-board faults easy
 to isolate and practical to correct. Retain access needed for production
 acceptance, recovery and service when removing prototype-only features.
 
+## Nothing out of reach on the first order
+
+The first order of a design is there to be measured and, if it has a mistake, saved with
+a wire. A pin that ends under a chip cannot be saved.
+
+- **Every MCU pin reaches something you can solder to.** Bring unused GPIO to a 2.54 mm
+  header, at least to labeled pads, with 3.3 V and ground beside them. A wrong or missing
+  signal can then move to a spare pin with a wire and a firmware change. Leave out only
+  the pins the datasheet reserves (flash, crystal).
+- **The same for every other chip's control pins:** enable, sleep, mode, fault, address,
+  chip select, sense. A pin tied straight to a rail under a QFN is fixed for good; tied
+  through a resistor or 0 ohm link, it can be changed.
+- Route each such net through a pad, via or resistor on the outer copper at least once,
+  where a soldering iron fits.
+- Give spare channels the same: the unused gate of a buffer, the second half of an op amp
+  or driver (its inputs still tied as the datasheet says).
+- When there is no room for all of it, order the list by what is least certain, and say on
+  the schematic what was left unreachable.
+- Take it off again in a later revision, once the design is proven, where space, cost, noise or
+  tampering matter.
+
 ## Power in stages
 
 - Provide deliberate isolation/current-measurement access for major power
@@ -76,6 +97,31 @@ acceptance, recovery and service when removing prototype-only features.
   silkscreen box for writing rework notes and a serial number.
 - In prototypes, untented vias away from parts serve as probe points; never
   leave open vias in or beside pads.
+
+## Two ways on one board: a jumper
+
+A jumper is the small plastic cap that bridges two pins of a 2.54 mm header. It lets someone with no
+soldering iron choose between two circuits. Use one:
+
+- **For a choice you could not settle on paper**: two filters, two sense resistors, a clamp in or out,
+  the chip's own regulator or an outside one. Build both, choose on the bench, drop the loser next revision.
+- **For versions of what plugs in**: a motor, fan or lamp that comes in 12 V and 24 V, a 3.3 V or 5 V
+  sensor, bus termination on the last board only, a boot or address setting.
+
+How to do it safely:
+
+- **Three pins, one cap.** Put the common net in the middle and the options at the ends. Both options can
+  then never be on together, which two separate two-pin jumpers allow.
+- **Decide what no cap means,** and make it the safe state: off, or the lower voltage. Caps fall off.
+- Print the choice at the pins (`MOTOR V: 12 | 24`), mark the default, and list the setting in the assembly
+  notes. A voltage choice also gets a light or test point showing which is on.
+- Check the current. Common 2.54 mm caps are listed at 3 A (LCSC C5305, about a cent); read the datasheet of the header
+  too. Above that use a
+  0 ohm 2512 link, a solder bridge, a screw terminal or a proper switch.
+- Never in a signal that is fast or analog and quiet without counting the stub; there, use two 0 ohm positions
+  that share a pad.
+- What is chosen once at the factory and never by the user is a 0 ohm resistor or a solder bridge.
+- Change it with the power off, and print that if the wrong moment does damage.
 
 ## Prove risky parts before the whole board
 

@@ -30,6 +30,7 @@ KiCad on another computer you reach over SSH? Set `BOARDS_HOST=user@host` and ru
 | `router.py` | Tracks given point by point, and a grid search for the rest (needs numpy and numba) |
 | `frame.py` | One block's layout and routing set down several times or on several boards |
 | `find.py` | Searches JLCPCB's parts: LCSC number, stock, class, price. `python3 -m boardgen.find "SOT-23 N-channel"` |
+| `price.py` | Prices the board bare and assembled at JLCPCB with no upload: by quantity, option and part swap ([ordering](../fabrication/ordering.md)) |
 | `fpinfo.py` | A footprint's size and pads, to read before placing it |
 | `checks.py` | KiCad's ERC and DRC with zones refilled and parity, pictures of each layer and schematic sheet, close-ups |
 | `verify.py` | What DRC does not check, and the board's own rules from `verify.json` |
@@ -62,6 +63,6 @@ KiCad on another computer you reach over SSH? Set `BOARDS_HOST=user@host` and ru
   absent, nothing more.
 - The rules, stackups and part numbers are JLCPCB's, read October to December 2026. For another fabricator, change
   `project.py`, `STACKUPS` in `board.py` and `FLOORS` in `verify.py`.
-- `fab.py --stock` uses the address JLCPCB's own parts page uses. It is undocumented and can change.
+- `find.py`, `price.py` and `fab.py --stock` use the addresses JLCPCB's own pages use. They are undocumented and can change.
 
 Sources: written for our own boards, 2026; the example was generated, routed and checked with KiCad 10.0.6.

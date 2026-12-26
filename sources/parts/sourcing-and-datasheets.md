@@ -17,6 +17,16 @@ Behind [part selection](../../skills/pcb-design/parts/selection.md) and [datashe
 - TI, [SLUA271, QFN and SON attachment](https://www.ti.com/lit/an/slua271c/slua271c.pdf), Rev C, 2023. θJA assumes a JEDEC board, and the exposed pad must be soldered.
 - For modules, the module's datasheet overrides the chip's: some chip pins are already used by its flash or memory ([MCU sources](../schematic/mcu-and-signals.md)).
 
+## The quirk table
+
+Each row of the table in [datasheets](../../skills/pcb-design/parts/datasheets.md) was read in the maker's own document on 2026-12-26. Primary.
+
+- Raspberry Pi, [Hardware design with RP2040](https://datasheets.raspberrypi.com/rp2040/hardware-design-with-rp2040.pdf). 1 uF at the regulator's input and output, 27 ohm in the USB lines close to the chip, 1 kohm at the crystal chosen there.
+- Advanced Monolithic Systems, [DS1117](http://www.advanced-monolithic.com/pdf/ds1117.pdf). "22 uF solid tantalum on the output will ensure stability"; minimum load 5 mA typical, 10 mA at most. Copies of this chip from other makers have their own datasheets.
+- TI, [TPS560430](https://www.ti.com/lit/ds/symlink/tps560430.pdf): EN "do not float". [DRV8833](https://www.ti.com/lit/ds/symlink/drv8833.pdf), rev E: internal pulldown on nSLEEP, 2.2 uF at VINT, 0.01 uF from VM to VCP. [TXS0108E](https://www.ti.com/lit/ds/symlink/txs0108e.pdf), sections 7.3.3 and 7.3.5: capacitive load and pull resistors.
+- WCH, [CH340](https://cdn.sparkfun.com/assets/5/0/a/8/5/CH340DS1.PDF), a copy hosted by SparkFun. V3 to a 0.1 uF capacitor at 5 V, to VCC at 3.3 V.
+- Espressif, [ESP32-S3](https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf). Strapping pins GPIO0, 3, 45 and 46; the table of power-up glitches.
+
 ## What goes wrong
 
 - r/PrintedCircuitBoard wiki, [BOM tips](https://www.reddit.com/r/PrintedCircuitBoard/wiki/bom_review_tips). Not to be copied, so read it there. The skill's habits in its own words: check stock when you add a part, before layout and before ordering; merge part numbers.

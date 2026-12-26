@@ -64,6 +64,27 @@ A simulator always gives an answer. In order:
 7. **Say it is a prediction** until someone measures it, and name the measurement that would settle it: which point,
    what bandwidth, what number would prove you wrong. Put it in the [bring-up plan](../bring-up/index.md).
 
+## What it will not tell you
+
+A block simulated this way answers a narrow question well. Before relying on one, say which row you are in:
+
+| Good to trust, once it passes the steps above | Trust the trend, not the number | It cannot say |
+|---|---|---|
+| RC and LC timing, dividers with loads, comparator thresholds and hysteresis, inrush and hot-plug peaks with known parts | Switching losses, ringing at a fast edge, a loop's stability margin, anything built on a typical-only model | Whether a chip's hidden logic, start-up order or protection behaves; what the layout adds; heat; radiated noise; firmware timing; a wrong pinout |
+| | A motor, lamp or cable modeled from one or two measured numbers | How the real motor, cable or supply behaves when it is not the one you modeled |
+
+Then sort every open question on the board by what a wrong answer costs:
+
+1. **Cheap to change on the board**: build it and measure.
+2. **Not cheap, and the simulation is in the first column**: simulate, keep a margin, confirm at bring-up.
+3. **Not cheap, and it is not**: do not let the first order depend on it. Make it testable there: both
+   circuits with [a jumper](../bring-up/design-for-bring-up.md#two-ways-on-one-board-a-jumper) or unfitted
+   footprints, a place to measure, and a safe default. Or prove it first on a dev board.
+
+The first order of a new design is a test instrument, so an open question may ride on it when it can be
+measured there and cannot damage the rest. Write each one down with what to measure and what result means
+what. By the order that goes to users, the list is empty.
+
 ## Models
 
 - Match a vendor's model to the exact part and package, pin by pin, and check it reproduces one curve from the

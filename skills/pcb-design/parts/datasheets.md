@@ -1,8 +1,30 @@
 # Reading datasheets
 
-Where the traps hide in a datasheet: ratings, conditions, thermal numbers,
-pinout views and ordering codes. Read before committing to any IC, and when a
-number from a datasheet is about to decide a design choice.
+Every chip's datasheet comes before its symbol. Then where the traps hide in one:
+ratings, conditions, thermal numbers, pinout views and ordering codes.
+
+## First: a quirk list for every chip
+
+Before drawing the schematic, download the datasheet of every IC, module, connector
+and power part, from its maker, for the exact ordering code. Do not design a chip in
+from memory, however common it is. Look for the errata, the hardware design guide and
+the evaluation board's schematic too. Read them, and write down for each part what it
+asks for that a generic circuit would miss, with the page. Keep the list in the
+project and tick each line off on the finished schematic, then on the layout.
+
+| Ask of every part | An example of what it finds |
+|---|---|
+| Which capacitors must it have, what value and type, how close? | RP2040's internal regulator wants 1 uF at both its input and output pins. AMS1117 is specified stable with 22 uF of solid tantalum on its output; a ceramic there needs checking |
+| Which resistors? | RP2040's USB pins need 27 ohm in series, near the chip |
+| Which pins may not float, and which are pulled inside, which way? | TPS560430's EN must not float. DRV8833's nSLEEP is pulled down inside, so left open the driver never wakes |
+| Which pin changes meaning with the supply? | CH340's V3 pin takes a capacitor on a 5 V supply, and ties to VCC on 3.3 V |
+| What must not be connected? | TXS0108E carries its own pull-ups: an outside pull-down lowers its levels, and a heavy load such as a long cable can outlast its edge booster |
+| What happens at power-up and reset? | ESP32-S3 reads GPIO0, 3, 45 and 46 at reset to set how it boots and its flash voltage, and several of its pins glitch low as it powers up |
+| Is there a minimum load, a start-up order, a minimum on-time? | AMS1117 needs up to 10 mA of load to regulate |
+| What does the layout section insist on? | Which route stays short, wide or away from what, where the ground vias go, which copper is the heat sink ([layout](../layout/switching-regulators.md#start-from-the-datasheet)) |
+
+A part whose datasheet you cannot find, or only find in a language nobody on the
+project can check, is a reason to pick another part.
 
 ## Ratings
 
@@ -73,4 +95,4 @@ number from a datasheet is about to decide a design choice.
 - For modules, the module datasheet overrides the chip's: which pins are
   free, which go to flash, the antenna keepout.
 
-Sources: [sourcing and datasheet notes](../../../sources/parts/sourcing-and-datasheets.md)
+Sources: the makers' datasheets for the table (listed in the notes); [sourcing and datasheet notes](../../../sources/parts/sourcing-and-datasheets.md)

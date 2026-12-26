@@ -11,6 +11,8 @@ not apply is struck out, not ticked.
 
 ## Schematic: general ([../schematic/structure.md](../schematic/structure.md), [../schematic/erc.md](../schematic/erc.md))
 
+- [ ] Datasheet of every IC, module and power part on file from its maker, with its quirk list
+      ticked off against the schematic ([../parts/datasheets.md](../parts/datasheets.md)).
 - [ ] ERC clean at all severities; every exclusion reviewed, with a written
       reason.
 - [ ] Every IC pin checked against its datasheet pin table, for the package
@@ -89,6 +91,10 @@ not apply is struck out, not ticked.
 - [ ] No plug fits a wrong socket on this board; power connectors rated for the
       current at your wire gauge and pin count.
 - [ ] Each off-board signal group has a ground pin.
+- [ ] Every connector is keyed, or harmless when reversed; `+`, `-`, voltage, pin 1 and each pin's
+      function printed beside it.
+- [ ] Every cable can be bought finished, or as pre-crimped wire
+      ([../parts/easy-wires.md](../parts/easy-wires.md)), or its harness is drawn.
 
 ## Parts and BOM ([../parts/selection.md](../parts/selection.md), [../parts/footprints.md](../parts/footprints.md))
 
@@ -181,7 +187,11 @@ not apply is struck out, not ticked.
       labeled; ground points for probes.
 - [ ] UART console, programming or debug connector, RESET and BOOT buttons.
 - [ ] Links to isolate rails and sections; power LED; heartbeat LED.
-- [ ] Unfitted footprints where a value or connection is uncertain.
+- [ ] Unfitted footprints where a value or connection is uncertain; a jumper where someone must
+      choose between two circuits, with its default and its no-cap state printed.
+- [ ] First order of a design: every GPIO and control pin reaches a header, pad or part a wire can be
+      soldered to; what could not is written down.
+- [ ] Every question the simulation could not settle has a place to measure it and a safe default.
 - [ ] First-power plan written: current-limited supply, limits from this
       circuit, each supply path tested alone.
 

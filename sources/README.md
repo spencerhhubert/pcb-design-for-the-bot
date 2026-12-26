@@ -23,6 +23,7 @@ from it and how far it can be trusted. You do not need this folder to design a b
 | Parts | [passives](parts/passives.md) | Capacitor bias loss, derating |
 | | [sourcing-and-datasheets](parts/sourcing-and-datasheets.md) | Assembler part terms, absolute maximums |
 | | [footprints-and-connectors](parts/footprints-and-connectors.md) | Land patterns, pin numbering, connectors |
+| | [ready-made-cables](parts/ready-made-cables.md) | Finished cables, pigtails, pre-crimped wires |
 | Layout | [grounding](layout/grounding.md) | Return paths, planes, splits, and the authors cited most |
 | | [stackup](layout/stackup.md) | Layer orders, dimensions, impedance |
 | | [placement](layout/placement.md) | Partitioning, connectors, cracked capacitors |
@@ -41,6 +42,7 @@ from it and how far it can be trusted. You do not need this folder to design a b
 | Fabrication | [fab-and-outputs](fabrication/fab-and-outputs.md) | Fab limits, finishes, Gerber review |
 | | [assembly](fabrication/assembly.md) | Placement files, rotation, reflow limits |
 | | [jlcpcb-process-notes](fabrication/jlcpcb-process-notes.md) | Service, finish and process details |
+| | [pricing-and-houses](fabrication/pricing-and-houses.md) | Fees, live prices, other assembly houses |
 | Review | [checklists-and-threads](review/checklists-and-threads.md) | Checklists and reported failures |
 | | [revision-lessons](review/revision-lessons.md) | What one revision taught us |
 | Bring-up | [bring-up](bring-up/bring-up.md) | First power, designing for debugging |

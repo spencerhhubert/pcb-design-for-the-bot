@@ -19,7 +19,8 @@ two boards or a cable connect.
 - IDC ribbon cables keep pin 1 to pin 1 along the stripe, but vendors number
   two-row headers differently (odd/even by row, or by column). Check the
   mating device's drawing.
-- Pre-made wire-to-board cables (JST-style) are often reversed end to end.
+- Pre-made wire-to-board cables are often reversed end to end, the connector maker's own included
+  ([easy-wires.md](easy-wires.md#pin-1-does-not-always-go-to-pin-1)).
   Specify the cable or check it, and label pin 1 and each pin's function in
   silkscreen.
 - FPC and FFC: top-contact versus bottom-contact connectors, and type A
@@ -102,7 +103,9 @@ print `POWER OFF TO PLUG` at both ends. See
   voltage (`+ 12V MAX`, `center +`).
 - Give every off-board signal group a ground pin; protect touchable pins
   ([../schematic/protection.md](../schematic/protection.md)).
-- The cable itself, its connectors, wire and drawing are in
+- `+` and `-` at every power connector, in letters large enough to read, on the side the user sees, and the
+  voltage beside them. It is the cheapest protection on the board.
+- Cables sold ready-made are in [easy-wires.md](easy-wires.md); drawing one to be made is in
   [wire-harnesses.md](wire-harnesses.md).
 
 Sources: [footprint and connector notes](../../../sources/parts/footprints-and-connectors.md);

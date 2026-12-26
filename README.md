@@ -15,6 +15,7 @@ passes KiCad's checks, but neither it nor any other board made with these script
 | --- | --- |
 | [The skill](skills/pcb-design/SKILL.md) | What experienced designers know goes wrong, with numbers and sources, in the order the work happens |
 | [boardgen](skills/pcb-design/kicad/boardgen.md) | Python that writes a KiCad 10 board from a script, routes it, checks it and packages it for JLCPCB |
+| [Pricing](skills/pcb-design/fabrication/ordering.md) | What the board costs, assembled, at JLCPCB and other houses, from the KiCad file: no upload, no account |
 | [Simulation](skills/pcb-design/simulation/index.md) | Which blocks to simulate in ngspice, how to know when to believe it, and two examples to run |
 | [Rendering](skills/pcb-design/rendering/index.md) | Photoreal pictures of a board in Blender |
 | [The example](examples/usb-c-3v3) | A small USB-C to 3.3 V board with every step in it, to copy from |

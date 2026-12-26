@@ -4,7 +4,8 @@ Choosing connectors a harness shop can build well, wire and terminals that fit,
 drawings a supplier reads the way you meant, checking pins against the board,
 and ordering. Read when a board's cables leave the bench: before choosing the
 board's connectors, and again before sending a harness drawing out. Pin 1,
-keying and live plugging at the board's side are in [connectors.md](connectors.md).
+keying and live plugging at the board's side are in [connectors.md](connectors.md). Before
+having one made, see whether the cable is sold finished: [easy-wires.md](easy-wires.md).
 
 ## Connector families, rated by a harness shop
 
@@ -19,6 +20,7 @@ abuse the finished cable takes.
 | Fine for a prototype, weak in a product | JST PH, GH and SM, 0.1 inch "Dupont", IDC ribbon, screw terminals, barrel jacks, banana plugs, RJ45, Anderson Powerpole |
 | Hard to build and still weak | JST XH and SH, Molex PicoBlade, Hirose DF13, XT30 (2+2), XT60, GX16 aviation plugs, hand-wired USB-C |
 
+- It rates building a cable, not buying one: JST XH and SH score badly here and are easy to buy finished.
 - It is one builder's view, and tooling moves a part: he calls PicoBlade
   painful from the days before his shop had a strip crimp machine. Read the
   table as what costs money and fails in the field, not as a ban.

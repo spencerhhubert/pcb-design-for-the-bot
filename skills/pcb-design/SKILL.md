@@ -31,13 +31,18 @@ board needs.
    [kicad/mechanical.md](kicad/mechanical.md),
    [layout/high-voltage.md](layout/high-voltage.md) if mains is anywhere
    near).
-2. **Schematic** ([schematic/](schematic/index.md)): structure, MCU support
+2. **Datasheets, then schematic**: fetch the datasheet of every chip and write
+   its quirk list before drawing it ([parts/datasheets.md](parts/datasheets.md)).
+   Then [schematic/](schematic/index.md): structure, MCU support
    and strap pins, signals, protection, USB, ERC.
    Then simulate the few blocks whose behavior depends on time or feedback
    ([simulation/](simulation/index.md)): the power input, clamps, cutoffs.
-3. **Parts and footprints** ([parts/](parts/index.md)): buyable parts,
-   datasheet traps, passives, footprints and pin mapping, connectors, and
-   [wire harnesses](parts/wire-harnesses.md) for what plugs into the board.
+3. **Parts and footprints** ([parts/](parts/index.md)): parts that more than one
+   maker and shop has, passives, footprints and pin mapping, connectors, and
+   the cables that plug in: [bought finished](parts/easy-wires.md) when they can be,
+   [made to a drawing](parts/wire-harnesses.md) when not. Price the board as soon as there
+   is a parts list, and again after each change
+   ([fabrication/ordering.md](fabrication/ordering.md)): no upload or account needed.
 4. **Stackup, placement, grounding and power** ([layout/](layout/index.md)):
    the physics. Most of a board's quality is decided here.
 5. **Routing** ([routing/](routing/workflow.md)): route order, scripted
@@ -47,7 +52,9 @@ board needs.
    Use [testing/](testing/index.md) to turn the review into an evidence-based
    pre-order and physical-test plan, including measurement pitfalls.
 7. **Fabrication and assembly** ([fabrication/](fabrication/index.md)):
-   capabilities, outputs, assembly files, the pre-order look at the Gerbers.
+   which house, capabilities, outputs, assembly files, the pre-order look at the Gerbers. Uploading and
+   checking the placement preview takes a signed-in browser you can control:
+   ask for one early ([fabrication/ordering.md](fabrication/ordering.md)).
 8. **Bring-up** ([bring-up/](bring-up/index.md)): what rev A needs, and
    first power-on. Continue with [testing/](testing/index.md) for functional
    characterization, fault diagnosis and acceptance evidence.
@@ -57,7 +64,8 @@ folder are in the repository's `sources/`; designing does not need them.
 
 ## Never forget
 
-1. Check every footprint, and every symbol pin to pad mapping, against the
+1. Read every chip's datasheet before drawing it, and list what it asks for
+   beyond a generic circuit. Then check every footprint, and every symbol pin to pad mapping, against the
    exact part's datasheet. Three-pin transistors and regulators, and
    bottom-view drawings, are where boards die.
 2. Placement and stackup set routing quality. Fix a tangled placement before
@@ -74,7 +82,8 @@ folder are in the repository's `sources/`; designing does not need them.
    feedback taken from the output cap away from the inductor.
 7. Decoupling is about mounting inductance: smallest package, a via at each
    pad, on the side nearest the plane.
-8. Connectors on one edge. Follow the interface's
+8. Connectors on one edge, keyed, from a common family whose cables are sold finished
+   or pre-crimped. Print `+`, `-`, the voltage, pin 1 and each pin's function beside them. Follow the interface's
    [protection topology](schematic/protection.md#esd-on-connectors), with short
    TVS discharge paths. A module antenna at the board edge with no copper
    under it on any layer.
@@ -97,7 +106,9 @@ folder are in the repository's `sources/`; designing does not need them.
     Before ordering: position file in mm, Gerbers looked at one layer at a
     time in an independent viewer, an IPC-D-356 netlist, a small first run.
 14. Rev A gets test points on every rail, a UART console, a debug header and
-    links that isolate each rail. First power from a current-limited supply.
+    links that isolate each rail. Every GPIO and control pin reaches something a wire can be soldered
+    to, so a mistake can be saved. What the simulation cannot settle gets both circuits and a jumper
+    ([bring-up/design-for-bring-up.md](bring-up/design-for-bring-up.md)). First power from a current-limited supply.
 15. A revision of someone else's board follows their stated plan and their
     conventions, and they review the diff before it is ordered. Checks and
     agent reviews are not that review. Straps go through resistors, removed

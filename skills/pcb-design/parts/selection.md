@@ -20,6 +20,8 @@ when stock is under about 50 boards' worth, not only at zero.
 - **Preferred extended**: no loading fee on Economic assembly.
 - **Extended**: about 3 USD per unique part type for the operator to load a
   feeder. Ten extended parts add 30 USD to every order regardless of quantity.
+- On **Standard** assembly every SMD part type pays for loading, Basic ones too, about half as much each (fee page of
+  2026-10-22, and seen on our orders).
 - Stock in the JLCPCB assembly library is what counts; stock in the LCSC
   shop is related but not the same list. Re-check at order time; parts can be
   reserved by buying them into your own parts library ahead of the order.
@@ -78,12 +80,25 @@ when stock is under about 50 boards' worth, not only at zero.
 - Read the status at a distributor or aggregator: Active, NRND (not
   recommended for new designs), Last Time Buy, Obsolete. Do not start a new
   board on NRND parts.
-- Prefer parts that several manufacturers make pin-compatibly (generic
-  passives, common logic, standard regulators). Pin-compatible is a claim to
+
+## More than one maker, more than one shop
+
+Choose so that one empty shelf does not stop the board.
+
+- **Prefer parts that several manufacturers make pin-compatibly**: generic passives, common logic (74HC, 74LVC),
+  standard regulators, op amps and transistors in standard packages, 2.54 mm headers. Pin-compatible is a claim to
   verify: SOT-23-5 LDOs from different makers put EN and NC on different pins.
+- **For each line write how many makers and how many shops have it.** Look in the assembler's list and in at least one
+  distributor outside it. One maker and one shop on a part the board cannot work without is a risk to raise with the
+  person, not a detail.
 - For a single-source critical part, record an alternate in the BOM, check it
   fits the same footprint, and consider a dual footprint (SOIC/TSSOP,
   SMD/THT) when shortages are likely.
+- Name the function and limits in the schematic, not only the number (`LDO 3.3 V, 600 mA, SOT-23-5, EN high = on`), so
+  whoever swaps it knows what must stay true.
+- **If the best part is not at your assembler, compare assemblers before giving up the part**
+  ([../fabrication/houses.md](../fabrication/houses.md)). It can also be bought elsewhere and sent in, or soldered by hand
+  afterward.
 
 For tool-suggested alternatives, inspect which parameters were compared,
 missing or unparseable. A `compatibility_verified` flag can still admit
