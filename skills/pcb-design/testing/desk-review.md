@@ -91,27 +91,11 @@ energy. Compare results with the existing
 
 ## Qualify simulation evidence
 
-- Require the named measurements to exist, be finite, use the expected
-  units/time windows and satisfy explicit limits. Inspect simulator logs:
-  a wrapper can exit successfully with failed `.meas`, absent plots or
-  invalid arithmetic. Distinguish execution/model errors from a simulated
-  electrical failure.
-- Record exact model file/version, device/package, terminal mapping,
-  supported mechanisms and validity ranges. Match key datasheet conditions
-  before using its results in the design. Unsupported behavior stays
-  unverified. AC analysis is local small-signal behavior; large-signal claims
-  need transient stimuli and a model containing the relevant behavior. [DV07]
-- Check thermal boundaries explicitly. In Nexperia's five-pin models,
-  fixing junction temperature disables self-heating; mounting-base behavior
-  needs the intended external thermal path. Typical electrical curves do
-  not represent process limits. Their validity table excludes gate leakage
-  and temperature dependence for some charge parameters. Do not generalize
-  these properties to other model families. [DV08]
-- Tighten maximum time step and relevant tolerances for critical conclusions;
-  compare numeric peak/settling/oscillation results. Preserve solver version,
-  settings and warnings. Numerical damping can conceal instability;
-  convergence alone does not validate the model or circuit. Investigate
-  materially changing results before accepting them. [DV09]
+Follow [simulation](../simulation/index.md#when-to-believe-it): a hand
+calculation, a finer time step, the log, the corners, and what the model
+leaves out. For a release, keep the exact model file and version, solver
+version, settings, warnings and terminal mapping with the result. Anything
+the model does not contain stays unverified. [DV07, DV08, DV09]
 
 Sources: [desk-review originals](../../../sources/testing/desk-review.md),
 DV01–DV10; [component-record and configuration sources](../../../sources/testing/primary-sources.md); [agent-tool source contracts](../../../sources/tools/agent-pcb-tools.md). The endpoint audit, evidence fields and scenario workflow are

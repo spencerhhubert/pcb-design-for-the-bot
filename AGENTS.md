@@ -9,6 +9,7 @@ this file is for changing this repository.
   - `scripts/`: the programs. `boardgen/` writes, routes, checks and packages a board; the rest are for rendering,
     working on another computer (`remote.sh`) and the Specctra round trip.
 - `examples/usb-c-3v3/`: a small board made with boardgen. It is also the test.
+- `examples/simulation/`: two circuits in ngspice, run by `boardgen/spice.py`.
 - `examples/crab/`: the board on the README's cover. Also needs `shapely`.
 - `sources/`: the notes behind the advice. Designing a board does not need them.
 - `docs/coverage.md`: what the skill covers and what it does not yet.
@@ -37,6 +38,7 @@ python3 -m boardgen.checks examples/usb-c-3v3 usb-c-3v3 erc drc plot
 python3 -m boardgen.verify examples/usb-c-3v3 usb-c-3v3
 python3 -m boardgen.jlc_measure examples/usb-c-3v3 usb-c-3v3
 python3 -m boardgen.fab examples/usb-c-3v3 usb-c-3v3
+python3 examples/simulation/hot_plug.py && python3 examples/simulation/brake_clamp.py    # needs ngspice
 python3 docs/check_links.py
 ```
 

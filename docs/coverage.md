@@ -3,7 +3,7 @@
 ## Covered
 
 Schematic, parts, layout, routing, KiCad files and checks, fabrication and assembly (JLCPCB in most detail), review,
-bring-up, test planning, photoreal rendering, and wire harnesses as far as choosing connectors and drawing them.
+circuit simulation of single blocks, bring-up, test planning, photoreal rendering, and wire harnesses as far as choosing connectors and drawing them.
 
 ## How far it has been proven
 
@@ -13,6 +13,7 @@ bring-up, test planning, photoreal rendering, and wire harnesses as far as choos
 - **The rendering scripts** run on Blender 5.2.1 with an NVIDIA GPU.
 - **The live KiCad session** ([live-api](../skills/pcb-design/kicad/live-api.md)) is written from KiCad's
   documentation and has not been run.
+- **The simulation examples** run on ngspice 36 and agree with hand calculations. Nothing they predict has been measured.
 - **The testing folder** is method taken from its sources, not results we measured.
 - Nothing here has been run on Windows.
 
@@ -24,8 +25,7 @@ Roughly in order of use:
 - Planning a microcontroller's pins: peripherals, strap pins, ADC channels and timers, and a firmware pin map made from
   the schematic.
 - Batteries and low power: charging, protection, power path, fuel gauges, sleep current.
-- Impedance worked out without KiCad's GUI, and simulation (SPICE, signal and power integrity, heat) run rather than
-  described.
+- Impedance worked out without KiCad's GUI, and simulation of signal integrity, power planes and heat.
 - Matched pairs and inner-layer routing in boardgen's router.
 - A production tester, and self-test firmware for one.
 - Analog front ends in depth, isolated DC/DC, flex and rigid-flex.

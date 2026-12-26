@@ -49,6 +49,9 @@ not apply is struck out, not ticked.
 - [ ] No two supplies tied directly; a power mux or ideal diode joins each
       second source; no back-feed into USB VBUS.
 - [ ] Motors and servos: where their returned energy goes.
+- [ ] Hot plug, and every comparator that switches a load: simulated at its
+      corners and checked by hand
+      ([../simulation/index.md](../simulation/index.md)), or the reason not to.
 - [ ] Power outputs leaving the board current-limited.
 
 ## Schematic: MCU and signals ([../schematic/mcu-support.md](../schematic/mcu-support.md), [../schematic/signals.md](../schematic/signals.md))

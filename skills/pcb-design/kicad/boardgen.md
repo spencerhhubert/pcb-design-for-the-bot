@@ -34,6 +34,7 @@ KiCad on another computer you reach over SSH? Set `BOARDS_HOST=user@host` and ru
 | `checks.py` | KiCad's ERC and DRC with zones refilled and parity, pictures of each layer and schematic sheet, close-ups |
 | `verify.py` | What DRC does not check, and the board's own rules from `verify.json` |
 | `jlc_measure.py`, `jlc_parts.py` | How JLCPCB's footprint for a part sits on KiCad's, pad by pad and pin name by pin name |
+| `spice.py` | Runs one block through ngspice and refuses an answer it cannot trust ([simulation](../simulation/index.md)) |
 | `fab.py` | Gerbers, drills, IPC-D-356 netlist, BOM and placement file, and a check of each |
 
 ## Order of work

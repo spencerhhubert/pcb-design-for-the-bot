@@ -166,7 +166,7 @@ follows from that list. Put it on the schematic as a note.
   capacitance and a TVS on the motor rail for it. Bench supplies and adapters do
   not absorb it: estimate the energy (half the capacitance times the difference
   of the squared voltages) against the lowest-rated part on the rail. An active
-  clamp needs hysteresis and a threshold above the supply's highest output;
+  clamp needs hysteresis ([simulated](../simulation/index.md#run-one)) and a threshold above the supply's highest output;
   without hysteresis it sits half on and heats.
 - **Loads that push back into a regulator** (servos turned by hand, motors
   braking) can lift its output: put a series diode after a DC/DC module that

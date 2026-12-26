@@ -1,6 +1,6 @@
 ---
 name: pcb-design
-description: Design PCBs in KiCad 10 by script (headless, or driving a live KiCad) - schematics, parts and footprints, placement, grounding and power, routing, fabrication and assembly outputs, design review, bring-up, PCBA test planning and evidence review, and STEP export for mechanical CAD. Use for a KiCad board, schematic, footprint, PCB review, assembly order preparation, or controller-board testing.
+description: Design PCBs in KiCad 10 by script (headless, or driving a live KiCad) - schematics, parts and footprints, placement, grounding and power, routing, circuit simulation, fabrication and assembly outputs, design review, bring-up, PCBA test planning and evidence review, and STEP export for mechanical CAD. Use for a KiCad board, schematic, footprint, PCB review, assembly order preparation, or controller-board testing.
 ---
 
 # PCB design
@@ -33,6 +33,8 @@ board needs.
    near).
 2. **Schematic** ([schematic/](schematic/index.md)): structure, MCU support
    and strap pins, signals, protection, USB, ERC.
+   Then simulate the few blocks whose behavior depends on time or feedback
+   ([simulation/](simulation/index.md)): the power input, clamps, cutoffs.
 3. **Parts and footprints** ([parts/](parts/index.md)): buyable parts,
    datasheet traps, passives, footprints and pin mapping, connectors, and
    [wire harnesses](parts/wire-harnesses.md) for what plugs into the board.
